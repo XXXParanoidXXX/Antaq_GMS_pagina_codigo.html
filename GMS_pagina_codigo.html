@@ -1,0 +1,1065 @@
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRFD/GISIS – Retirada de Resíduos de Embarcações | ANTAQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&amp;family=Source+Sans+3:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2340;
+    --blue: #1A4A7A;
+    --ocean: #1E6B9E;
+    --teal: #0F7B8A;
+    --cyan: #2AADCF;
+    --gold: #E8A020;
+    --green: #2E8B57;
+    --light-bg: #F0F4F8;
+    --white: #FFFFFF;
+    --text: #1A2733;
+    --muted: #4A6070;
+    --border: #C5D5E4;
+    --accent-red: #C0392B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ─── TOPBAR GOVERNAMENTAL ─── */
+  .gov-bar {
+    background: var(--navy);
+    padding: 6px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.3px;
+  }
+  .gov-bar span { display: flex; align-items: center; gap: 6px; }
+  .gov-bar .flag { font-size: 14px; }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--ocean) 100%);
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    gap: 20px;
+  }
+  .logo-block { display: flex; align-items: center; gap: 16px; }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: var(--cyan);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .logo-text h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+  .logo-text p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--blue) 100%);
+    padding: 60px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 80px
+    );
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(42, 173, 207, 0.2);
+    border: 1px solid rgba(42, 173, 207, 0.4);
+    color: var(--cyan);
+    padding: 5px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .hero h2 em {
+    font-style: normal;
+    color: var(--cyan);
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+  .hero-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .hero-card:hover { background: rgba(255,255,255,0.14); }
+  .hero-card .icon { font-size: 28px; margin-bottom: 8px; }
+  .hero-card strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .hero-card span { font-size: 11px; color: rgba(255,255,255,0.55); }
+
+  /* ─── NAV TABS ─── */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 3px solid var(--border);
+    position: sticky;
+    top: 85px;
+    z-index: 90;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tabs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    padding: 0 40px;
+    gap: 0;
+    scrollbar-width: none;
+  }
+  .tabs-inner::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 16px 22px;
+    border: none;
+    background: transparent;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tab-btn:hover { color: var(--ocean); background: var(--light-bg); }
+  .tab-btn.active {
+    color: var(--ocean);
+    border-bottom-color: var(--ocean);
+    background: rgba(30, 107, 158, 0.05);
+  }
+
+  /* ─── MAIN ─── */
+  .main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ─── SECTION HEADING ─── */
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-icon {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--ocean), var(--teal));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .section-header p { font-size: 15px; color: var(--muted); }
+
+  /* ─── INFO CARD ─── */
+  .info-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  .info-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-card p { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 12px; }
+  .info-card p:last-child { margin-bottom: 0; }
+  .info-card.highlight {
+    background: linear-gradient(135deg, #EBF4FF, #F0F9FF);
+    border-left: 4px solid var(--ocean);
+  }
+  .info-card.warning {
+    background: #FFFBF0;
+    border-left: 4px solid var(--gold);
+  }
+  .info-card.success {
+    background: #F0FAF4;
+    border-left: 4px solid var(--green);
+  }
+
+  /* ─── DOIS CARDS LADO A LADO ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--ocean), var(--teal));
+    border-radius: 3px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 22px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--ocean);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--ocean);
+  }
+  .timeline-year {
+    display: inline-block;
+    background: var(--ocean);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 2px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .timeline-item h4 {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .timeline-item p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .tag-revogado {
+    display: inline-block;
+    background: #FEE2E2;
+    color: var(--accent-red);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag-vigente {
+    display: inline-block;
+    background: #D1FAE5;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── STEPS ─── */
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step {
+    display: flex;
+    gap: 20px;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 22px 26px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+  .step:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .step-num {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--ocean), var(--teal));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .step-body h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .step-body p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ─── FAQ ─── */
+  .faq-item {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 18px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background 0.15s;
+  }
+  .faq-q:hover { background: var(--light-bg); }
+  .faq-q .q-mark {
+    width: 26px; height: 26px; min-width: 26px;
+    background: var(--ocean);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+  }
+  .faq-q .arrow {
+    margin-left: auto;
+    font-size: 18px;
+    color: var(--ocean);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .faq-item.open .faq-q { background: #EBF4FF; }
+  .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+    padding: 0 24px 0 60px;
+  }
+  .faq-item.open .faq-a {
+    max-height: 500px;
+    padding: 0 24px 20px 60px;
+  }
+  .faq-a p { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 10px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  /* ─── CONTATO ─── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .contact-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  .contact-card .dept {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ocean);
+    margin-bottom: 8px;
+  }
+  .contact-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .contact-card .scope {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 10px; }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--light-bg);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .contact-row .ci { font-size: 18px; }
+
+  /* ─── DEFINIÇÃO DE RESÍDUOS ─── */
+  .residuos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .residuo-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .residuo-item .ri { font-size: 28px; margin-bottom: 8px; }
+  .residuo-item strong { display: block; font-size: 13px; font-weight: 700; color: var(--navy); }
+
+  /* ─── BADGE RESOLUÇÃO ─── */
+  .res-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    padding: 30px 40px;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .gov-bar { padding: 6px 20px; font-size: 11px; }
+    .site-header, .hero { padding-left: 20px; padding-right: 20px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 30px; }
+    .hero h2 { font-size: 32px; }
+    .two-col, .contact-grid, .residuos-grid { grid-template-columns: 1fr; }
+    .hero-cards { grid-template-columns: 1fr 1fr; }
+    .main-content { padding: 24px 20px 60px; }
+    .tabs-inner { padding: 0 20px; }
+    .nav-tabs { top: 73px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- GOV BAR -->
+<div class="gov-bar">
+  <span><span class="flag">🇧🇷</span> República Federativa do Brasil — Governo Federal</span>
+  <span>ANTAQ — Agência Nacional de Transportes Aquaviários</span>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-icon">⚓</div>
+      <div class="logo-text">
+        <h1>PRFD / GISIS</h1>
+        <p>Retirada de Resíduos de Embarcações</p>
+      </div>
+    </div>
+    <div class="header-badge">Guia Oficial ANTAQ</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">📋 Informações e Procedimentos Oficiais</div>
+      <h2>Retirada de Resíduos de Embarcações</h2>
+      <p>Orientações oficiais para portos públicos, instalações portuárias autorizadas e prestadores de serviço de coleta de resíduos, conforme a <a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/33577?guid=1779213758880&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779213758880%26quantidadePaginas%3d1%26codigoRegistro%3d33577%2333577&i=1" style="text-decoration: none; color: #FFFFFF;"><strong style="color: #ffffff;">Resolução ANTAQ nº 99/2023.</strong></a></p>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card"><a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/33577?guid=1779213758880&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779213758880%26quantidadePaginas%3d1%26codigoRegistro%3d33577%2333577&i=1" style="color: inherit; text-decoration: none;">
+        <div class="icon">🏛️</div>
+        <strong style="color: #ffffff;">Base Legal</strong>
+        <span>Res. ANTAQ nº 99/2023</span></a>
+      </div>
+      <div class="hero-card"><a href="https://webaccounts.imo.org/Common/WebLogin.aspx?ReturnUrl=%2f" style="color: inherit; text-decoration: none;">
+        <div class="icon">🌐</div>
+        <strong style="color: #ffffff;">GISIS/IMO</strong>
+        <span>Módulo PRFD</span></a>
+      </div>
+      <div class="hero-card">
+        <div class="icon">💻</div>
+        <strong>Envio de Dados</strong>
+        <span>Via SDP</span>
+      </div>
+      <div class="hero-card">
+        <div class="icon">♻️</div>
+        <strong>Gestão Ambiental</strong>
+        <span>Portos e Terminais</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showTab('visao-geral', this)">🏠 Visão Geral</button>
+    <button class="tab-btn" onclick="showTab('marco-legal', this)">📜 Marco Legal</button>
+    <button class="tab-btn" onclick="showTab('habilitacao', this)">✅ Habilitação</button>
+    <button class="tab-btn" onclick="showTab('envio-dados', this)">📤 Envio de Dados</button>
+    <button class="tab-btn" onclick="showTab('faq', this)">❓ Perguntas Frequentes</button>
+    <button class="tab-btn" onclick="showTab('contato', this)">📞 Contato</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- VISÃO GERAL -->
+  <section id="visao-geral" class="section active">
+    <div class="section-header">
+      <div class="section-icon">🌊</div>
+      <div>
+        <h2>O que é o PRFD/GISIS?</h2>
+        <p>Entenda o sistema internacional e o papel da ANTAQ</p>
+      </div>
+    </div>
+
+    <div class="info-card highlight">
+      <h3>🌐 Port Reception Facilities Database (PRFD)</h3>
+      <p>O <strong>PRFD</strong> é um dos módulos do <strong>Sistema Global Integrado de Informações (GISIS)</strong> da Organização Marítima Internacional (IMO). Ele reúne os dados das empresas habilitadas pela autoridade competente para a retirada de resíduos de embarcações nos portos e instalações portuárias, tornando essas informações acessíveis à comunidade marítima internacional.</p>
+      <p>No Brasil, a <strong>ANTAQ</strong> é responsável por atualizar e manter o módulo PRFD com base nas informações cadastradas pelas instalações portuárias no Sistema de Desempenho Portuário (SDP).</p>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <h3>🎯 Objetivo do Sistema</h3>
+        <p>Garantir que navios em navegação internacional encontrem facilidades adequadas para a entrega de resíduos gerados a bordo, evitando o descarte ilegal no mar e contribuindo para a proteção ambiental marítima.</p>
+      </div>
+      <div class="info-card">
+        <h3>🇧🇷 Papel da ANTAQ</h3>
+        <p>Como autoridade regulatória aquaviária, a ANTAQ cadastra as instalações brasileiras habilitadas no PRFD/GISIS, com base nas informações enviadas pelos portos e terminais via SDP.</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>♻️ O que são "Resíduos de Embarcações"?</h3>
+      <p>Conforme o Art. 2º, inciso XVI, da Resolução ANTAQ nº 99/2023, resíduos de embarcações são <strong>resíduos sólidos, semissólidos, pastosos e líquidos gerados durante a operação normal da embarcação</strong>, tais como:</p>
+      <div class="residuos-grid">
+        <div class="residuo-item"><div class="ri">🛢️</div><strong>Água oleosa de porão e borra</strong></div>
+        <div class="residuo-item"><div class="ri">⚗️</div><strong>Substâncias químicas líquidas nocivas</strong></div>
+        <div class="residuo-item"><div class="ri">🚽</div><strong>Esgoto e águas servidas</strong></div>
+        <div class="residuo-item"><div class="ri">🗑️</div><strong>Lixo doméstico e resíduos alimentares</strong></div>
+        <div class="residuo-item"><div class="ri">🧊</div><strong>Água de lastro suja</strong></div>
+        <div class="residuo-item"><div class="ri">🏥</div><strong>Resíduos hospitalares ou de saúde</strong></div>
+      </div>
+    </div>
+
+    <div class="info-card warning">
+      <h3>⚠️ Atenção: Resíduos Transportados por Embarcações</h3>
+      <p>Resíduos gerados em <strong>outras atividades</strong> (como plataformas de petróleo) e apenas <em>transportados</em> por embarcações, como as de apoio marítimo offshore, são considerados <strong>carga</strong> e <strong>não são abrangidos</strong> pela Resolução ANTAQ nº 99/2023, pois não são "gerados durante a operação normal da embarcação".</p>
+    </div>
+  </section>
+
+  <!-- MARCO LEGAL -->
+  <section id="marco-legal" class="section">
+    <div class="section-header">
+      <div class="section-icon">📜</div>
+      <div>
+        <h2>Marco Legal e Evolução Normativa</h2>
+        <p>Linha do tempo das resoluções que regulamentam a retirada de resíduos de embarcações</p>
+      </div>
+    </div>
+
+    <div class="info-card success">
+      <div class="res-badge">📌 NORMA VIGENTE</div>
+      <h3><a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/33577?guid=1779213758880&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779213758880%26quantidadePaginas%3d1%26codigoRegistro%3d33577%2333577&i=1" style="text-decoration: none;">Resolução ANTAQ nº 99, de 31 de maio de 2023</a></h3>
+      <p>Esta é a <strong>norma atualmente em vigor</strong> que regulamenta a prestação de serviços de retirada de resíduos de embarcações em portos públicos e instalações portuárias autorizadas pela ANTAQ.</p>
+      <p><strong>Ponto importante:</strong> Não há mais a exigência do envio trimestral de informações ao sistema GISIS da IMO por parte das instalações portuárias. As informações devem ser inseridas diretamente no <strong>Sistema de Desempenho Portuário (SDP)</strong>, conforme as retiradas de resíduos forem ocorrendo.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2011</div>
+        <h4><a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/7215?guid=1779213902317&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779213902317%26quantidadePaginas%3d1%26codigoRegistro%3d7215%237215&i=1" style="text-decoration: none;">Resolução ANTAQ nº 2.190, de 28 de julho de 2011</a> <span class="tag-revogado">Revogada</span></h4>
+        <p>Anteriormente tratava do tema. Foi revogada pela Resolução ANTAQ nº 99, de 31 de maio de 2023.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2012</div>
+        <h4><a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/7673?guid=1779214217474&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779214217474%26quantidadePaginas%3d1%26codigoRegistro%3d7673%237673&i=1" style="text-decoration: none;">Resolução ANTAQ nº 2.650, de 26 de setembro de 2012</a> <span class="tag-revogado">Revogada</span></h4>
+        <p>A norma que instituía os instrumentos para o acompanhamento e controle da gestão ambiental em instalações portuárias encontra-se revogada.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <h4><a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/33577?guid=1779213758880&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779213758880%26quantidadePaginas%3d1%26codigoRegistro%3d33577%2333577&i=1" style="text-decoration: none;">Resolução ANTAQ nº 99, de 31 de maio de 2023</a> <span class="tag-vigente">Vigente</span></h4>
+        <p>Regulamentação da prestação de serviços de retirada de resíduos de embarcações em portos públicos e instalações portuárias autorizadas pela ANTAQ. Norma principal e atualmente em vigor.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <h4><a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/38103?guid=1779214276449&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779214276449%26quantidadePaginas%3d1%26codigoRegistro%3d38103%2338103&i=1" style="text-decoration: none;">Resolução ANTAQ nº 123, de 17 de dezembro de 2024</a></h4>
+        <p>Trata exclusivamente do <strong>Índice de Desempenho Ambiental (IDA)</strong>. Revogou o inciso VII do Anexo I da Resolução ANTAQ nº 99/2023.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <h4><a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/39564?guid=1779213977733&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779213977733%26quantidadePaginas%3d1%26codigoRegistro%3d39564%2339564&i=1" style="text-decoration: none;">Resolução ANTAQ nº 130, de 24 de junho de 2025</a> <span class="tag-vigente">Vigente</span></h4>
+        <p>Incorporou o ajuste da Anvisa (RDC nº 939/2024) que dispensou a exigência de Autorização de Funcionamento (AFE) para empresas prestadoras de serviços de coleta de resíduos de embarcações. Revogou o inciso VII do Anexo I da Resolução ANTAQ nº 99/2023.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILITAÇÃO -->
+  <section id="habilitacao" class="section">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <div>
+        <h2>Habilitação e Cadastro de Prestadores</h2>
+        <p>Requisitos e procedimentos para habilitação de empresas prestadoras de serviço</p>
+      </div>
+    </div>
+
+    <div class="info-card highlight">
+      <h3>🏛️ Quem habilita os prestadores de serviço?</h3>
+      <p>Conforme o art. 5º da Resolução ANTAQ nº 99/2023, cabe à <strong>autoridade controladora</strong> habilitar, a qualquer tempo, os prestadores de serviços:</p>
+      <div class="two-col" style="margin-top:16px; margin-bottom:0;">
+        <div class="info-card" style="margin-bottom:0; background:#EBF4FF; border-color:#90C4E8;">
+          <h3 style="font-size:16px;">🏗️ Porto Público</h3>
+          <p style="font-size:14px;">A autoridade controladora é a <strong>Autoridade Portuária</strong>.</p>
+        </div>
+        <div class="info-card" style="margin-bottom:0; background:#EBF4FF; border-color:#90C4E8;">
+          <h3 style="font-size:16px;">⚓ Instalação Autorizada</h3>
+          <p style="font-size:14px;">A autoridade controladora é o <strong>Autorizatário</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card success">
+      <h3>🆕 Novidade: AFE da Anvisa não é mais necessária</h3>
+      <p>Com base na Resolução RDC nº 939/2024 da Anvisa e na Resolução ANTAQ nº 130/2025, <strong>não é mais necessária a apresentação da Autorização de Funcionamento (AFE)</strong> para habilitação de empresas prestadoras de serviços de "segregação, coleta, acondicionamento, armazenamento, transporte, tratamento e disposição final de resíduos sólidos resultantes de embarcações, terminais aquaviários e portos organizados".</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🔐 O seguro ambiental é obrigatório?</h3>
+      <p>Conforme o art. 6º da Resolução ANTAQ nº 99/2023, o seguro ambiental é <strong>obrigatório apenas no caso de retirada de resíduos perigosos</strong>, categorizados segundo os critérios da <strong>ABNT NBR 14.725</strong>. Está listado no item VIII do Anexo I como documentação necessária para habilitação de empresas coletoras de resíduos perigosos.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🗂️ Cadastro no SDP e GISIS/IMO</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Habilitação pela Autoridade Controladora</h4>
+            <p>A empresa prestadora de serviço deve ser habilitada pelo porto público ou instalação autorizada onde atuará, conforme art. 5º da Resolução nº 99/2023.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Cadastro no Sistema de Desempenho Portuário (SDP)</h4>
+            <p>O cadastro dos prestadores habilitados é realizado <strong>exclusivamente via SDP</strong>, conforme art. 30 da Resolução nº 99/2023. As orientações estão no <strong>item 8 do <a href="https://www.gov.br/antaq/pt-br/assuntos/sustentabilidade/sdp_manual.pdf" style="text-decoration: none;">Manual do Usuário Externo do SDP</a></strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Atualização do PRFD/GISIS pela ANTAQ</h4>
+            <p>Com base nas informações cadastradas no SDP (Anexo II da Resolução nº 99/2023), a <strong>ANTAQ atualiza o módulo PRFD do GISIS/IMO</strong>, tornando os dados disponíveis à comunidade marítima internacional.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card warning">
+      <h3>⚠️ Prestadores com etapas em múltiplas instalações</h3>
+      <p>Quando as etapas do serviço de retirada (coleta a bordo, transbordo, armazenagem, transporte, tratamento, destinação final) ocorrem em áreas sob responsabilidade de diferentes autoridades controladoras, a empresa prestadora deve estar <strong>habilitada em todos os portos e instalações onde as etapas são executadas</strong>.</p>
+      <p>O <strong>CRRE (Certificado de Retirada de Resíduos de Embarcação)</strong> deve ser apresentado à autoridade controladora responsável pela área onde ocorreu o <strong>"transbordo ou remoção para terra"</strong>.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🚢 Instalações que operam apenas com frota própria</h3>
+      <p>Instalações portuárias autorizadas que <strong>não recebem embarcações de longo curso</strong> e operam apenas com frota própria <strong>não são obrigadas a cadastrar no GISIS/IMO</strong>, pois o sistema visa informar o transporte marítimo internacional. Ainda assim, devem enviar informações à ANTAQ via SDP, conforme art. 15 da Resolução nº 99/2023.</p>
+    </div>
+  </section>
+
+  <!-- ENVIO DE DADOS -->
+  <section id="envio-dados" class="section">
+    <div class="section-header">
+      <div class="section-icon">📤</div>
+      <div>
+        <h2>Envio de Informações à ANTAQ</h2>
+        <p>Obrigações e procedimentos pelo Sistema de Desempenho Portuário (SDP)</p>
+      </div>
+    </div>
+
+    <div class="info-card highlight">
+      <h3>💻 Sistema de Desempenho Portuário (SDP)</h3>
+      <p>O envio de todas as informações à ANTAQ deve seguir as regras da <strong>Resolução ANTAQ nº 99/2023</strong> e ser realizado por meio do <strong>SDP (Sistema de Desempenho Portuário)</strong>. O cadastro no SDP é <strong>exclusivo para Portos e Terminais Aquaviários</strong> — as empresas prestadoras de serviços enviam as informações para as Autoridades Controladoras.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <h3>🏗️ Habilitação dos Prestadores</h3>
+        <p>A habilitação deve obedecer ao <strong>art. 5º da Resolução ANTAQ nº 99/2023</strong>. Realizada exclusivamente pela autoridade controladora (porto público ou autorizatário), não pela ANTAQ diretamente. Ver <strong>item 8 do Manual do Usuário Externo do SDP</strong>.</p>
+      </div>
+      <div class="info-card">
+        <h3>📋 Relatório de Recepção de Resíduos</h3>
+        <p>Conforme <strong>art. 15 da Resolução nº 99/2023</strong>, as informações das operações de retirada devem ser enviadas via SDP, incluindo os dados dos <strong>CRREs (Certificados de Retirada de Resíduos de Embarcação)</strong>. Ver <strong>item 9 do Manual do Usuário Externo do SDP</strong>.</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>🔑 Como obter acesso ao SDP?</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Enviar e-mail de solicitação</h4>
+            <p>Enviar mensagem para: <strong>desempenhoportuario@antaq.gov.br</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Incluir no e-mail</h4>
+            <p><strong>(a)</strong> Nome completo dos usuários a serem cadastrados<br><strong>(b)</strong> Nome da Instalação Portuária à qual estão vinculados</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Aguardar ativação</h4>
+            <p>Após o cadastro pela equipe da GEA/ANTAQ, o usuário poderá acessar o SDP para inserir dados de retirada de resíduos conforme as operações ocorrerem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📄 O MTR substitui o CRRE?</h3>
+      <p>O <strong>Manifesto de Transporte de Resíduos (MTR)</strong> pode satisfazer a exigência do CRRE se apresentar <strong>todas as informações mínimas</strong> previstas no art. 14 e Anexo III da Resolução ANTAQ nº 99/2023, incluindo:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+        <div style="background:var(--light-bg); padding:12px; border-radius:8px; font-size:13px; color:var(--text);">✅ Dados da instalação portuária</div>
+        <div style="background:var(--light-bg); padding:12px; border-radius:8px; font-size:13px; color:var(--text);">✅ Dados da embarcação e empresa de navegação</div>
+        <div style="background:var(--light-bg); padding:12px; border-radius:8px; font-size:13px; color:var(--text);">✅ Tipo e quantidade de resíduos (classificação IMO)</div>
+        <div style="background:var(--light-bg); padding:12px; border-radius:8px; font-size:13px; color:var(--text);">✅ Assinaturas dos responsáveis (empresa coletora, destinação final, agente/comandante e autoridade controladora)</div>
+      </div>
+    </div>
+
+    <div class="info-card warning">
+      <h3>⚠️ Instalações que operam diretamente na retirada</h3>
+      <p>Ainda não está disponível no SDP a opção de cadastro de instalações portuárias que operam diretamente na retirada de resíduos de embarcações. Até a atualização do sistema, deve-se observar as diretrizes do <strong>art. 15 da Resolução ANTAQ nº 99/2023</strong>, sem aplicar os §§2º e 3º do art. 15 nesses casos.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🚫 Porto pode proibir acesso de empresas?</h3>
+      <p>Não. Conforme o parágrafo único do art. 19 da Resolução nº 99/2023, <strong>"a autoridade controladora não poderá negar a retirada de resíduos de embarcações em áreas sob sua jurisdição tendo o prestador de serviço atendido o disposto nesta Resolução, exceto em casos específicos e tecnicamente justificados"</strong>. A restrição de acesso sem justificativa técnica pode configurar inconformidade regulatória.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="section-header">
+      <div class="section-icon">❓</div>
+      <div>
+        <h2>Perguntas Frequentes</h2>
+        <p>Respostas às dúvidas mais comuns do setor portuário</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="q-mark">?</div>
+        A ANTAQ autoriza, credencia ou habilita empresa prestadora de serviço de retirada de resíduos de embarcações em áreas sob jurisdição brasileira?
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a">
+        <p><strong>Não.</strong> Conforme o art. 5º da Resolução ANTAQ nº 99/2023, cabe à <strong>autoridade controladora</strong> (Autoridade Portuária no caso de porto público, ou o Autorizatário no caso de instalação portuária autorizada) habilitar os prestadores de serviços de retirada de resíduos de embarcações em instalações portuárias, nas formas dos Anexos I e II do regulamento.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="q-mark">?</div>
+        O seguro ambiental é obrigatório para todos os prestadores de serviço?
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a">
+        <p>Não para todos. Conforme o art. 6º da Resolução ANTAQ nº 99/2023, o seguro ambiental (item VIII do Anexo I) é <strong>obrigatório apenas no caso de retirada de resíduos perigosos</strong>, categorizados segundo os critérios da Norma Brasileira nº 14.725 da ABNT (ABNT NBR 14725).</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="q-mark">?</div>
+        A Autorização de Funcionamento (AFE) da Anvisa ainda é necessária para habilitação?
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a">
+        <p><strong>Não.</strong> Com a Resolução RDC nº 939/2024 da Anvisa (art. 26, inciso VII), ficou dispensada a AFE para empresas de "segregação, coleta, acondicionamento, armazenamento, transporte, tratamento e disposição final de resíduos sólidos resultantes de embarcações, terminais aquaviários e portos organizados". Essa dispensa foi incorporada à regulamentação da ANTAQ pela <strong>Resolução ANTAQ nº 130/2025</strong>.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="q-mark">?</div>
+        Quando o serviço ocorre em áreas de diferentes autoridades controladoras, quem deve habilitar a empresa?
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a">
+        <p>A empresa prestadora de serviços deve estar <strong>habilitada em todos os portos públicos e instalações portuárias onde as etapas são executadas</strong>, pois a habilitação não precisa necessariamente contemplar todas as etapas da retirada de resíduos de embarcações (§ 1º do art. 5º da Resolução ANTAQ nº 99/2023).</p>
+        <p>As etapas incluem: coleta dos resíduos a bordo, transbordo ou remoção para terra, armazenagem temporária, transporte, tratamento (quando couber) e destinação final ambientalmente adequada.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="q-mark">?</div>
+        A quem deve ser apresentado o CRRE quando o serviço ocorre em diferentes instalações?
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a">
+        <p>O CRRE deve ser apresentado à <strong>autoridade controladora responsável pela área onde foi realizada a etapa de "transbordo ou remoção para terra"</strong>, conforme previsto na Resolução ANTAQ nº 99/2023.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="q-mark">?</div>
+        Resíduos de plataformas de petróleo transportados por embarcações estão cobertos pela Resolução nº 99/2023?
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a">
+        <p><strong>Não.</strong> Como esses resíduos não são "gerados durante a operação normal da embarcação", não são abrangidos pela Resolução ANTAQ nº 99/2023. Quando transportados em embarcações de apoio marítimo offshore e retirados em instalações portuárias, são considerados como <strong>carga</strong>.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="q-mark">?</div>
+        Instalações portuárias que operam exclusivamente com frota própria precisam se cadastrar no GISIS/IMO?
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a">
+        <p><strong>Não é exigido</strong> para instalações que não recebem embarcações de longo curso e operam apenas com frota própria, pois o GISIS/IMO visa disponibilizar informações ao transporte marítimo internacional. No entanto, <strong>devem enviar informações à ANTAQ via SDP</strong> referentes às retiradas realizadas, conforme art. 15 da Resolução nº 99/2023.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="q-mark">?</div>
+        Porto ou instalação portuária pode proibir o acesso de empresas para retirada de resíduos?
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-a">
+        <p>Não sem justificativa técnica. Conforme o parágrafo único do art. 19 da Resolução ANTAQ nº 99/2023, a autoridade controladora <strong>não poderá negar</strong> a retirada de resíduos quando o prestador de serviço atender ao disposto na Resolução, <strong>exceto em casos específicos e tecnicamente justificados</strong>. A restrição injustificada pode configurar inconformidade regulatória.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="section">
+    <div class="section-header">
+      <div class="section-icon">📞</div>
+      <div>
+        <h2>Atendimento e Suporte</h2>
+        <p>Canais de contato da ANTAQ para dúvidas sobre PRFD/GISIS e retirada de resíduos</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="dept">GEA — Gerência de Estatística e Avaliação de Desempenho Portuário</div>
+        <h3>Suporte ao Sistema SDP</h3>
+        <p class="scope">Para dúvidas ou necessidade de suporte técnico relacionadas ao Sistema de Desempenho Portuário (SDP), incluindo cadastro de usuários e envio de dados.</p>
+        <div class="contact-info">
+          <div class="contact-row">
+            <span class="ci">📞</span>
+            <span>(61) 2029-6690</span>
+          </div>
+          <div class="contact-row">
+            <span class="ci">✉️</span>
+            <span>desempenhoportuario@antaq.gov.br</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="dept">GMS — Gerência de Meio Ambiente e Sustentabilidade</div>
+        <h3>Prestação de Serviços de Resíduos</h3>
+        <p class="scope">Para esclarecimentos sobre a prestação de serviços de retirada de resíduos de embarcações e a recepção desses resíduos em instalações portuárias.</p>
+        <div class="contact-info">
+          <div class="contact-row">
+            <span class="ci">📞</span>
+            <span>(61) 2029-6663</span>
+          </div>
+          <div class="contact-row">
+            <span class="ci">✉️</span>
+            <span>gms@antaq.gov.br</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card" style="margin-top:20px;">
+      <h3>📚 Documentos e Manuais Úteis</h3>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+        <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--light-bg); border-radius:8px; font-size:14px;">
+          <span style="font-size:20px;">📖</span>
+          <div><strong><a href="https://www.gov.br/antaq/pt-br/assuntos/sustentabilidade/sdp_manual.pdf" style="text-decoration: none;">Manual do Usuário Externo do SDP</a></strong> — Item 8: Cadastro de Prestadores de Serviço; Item 9: Prestação de Informações de Coleta de Resíduos</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--light-bg); border-radius:8px; font-size:14px;">
+          <span style="font-size:20px;">📋</span>
+          <div><strong><a href="https://sophia.antaq.gov.br/Terminal/acervo/detalhe/33577?guid=1779213758880&returnUrl=%2fTerminal%2fresultado%2flistarlegislacao%3fguid%3d1779213758880%26quantidadePaginas%3d1%26codigoRegistro%3d33577%2333577&i=1" style="text-decoration: none;">Resolução ANTAQ nº 99/2023</a></strong> — Norma principal vigente sobre retirada de resíduos de embarcações</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--light-bg); border-radius:8px; font-size:14px;">
+          <span style="font-size:20px;">🔗</span>
+          <div><strong><a href="https://webaccounts.imo.org/Common/WebLogin.aspx?ReturnUrl=%2f" style="text-decoration: none;">GISIS/IMO</a></strong> — Módulo PRFD: Banco de Dados de Instalações Portuárias de Recepção (acesso via website da IMO)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <strong>ANTAQ — Agência Nacional de Transportes Aquaviários</strong><br>
+  Autarquia Federal vinculada ao Ministério dos Portos e Aeroportos<br>
+  SEPN Quadra 514 Conjunto E, Edifício ANTAQ, Asa Norte — Brasília/DF — CEP 70760-545<br><br>
+  Guia técnico elaborado com base na Resolução ANTAQ nº 99/2023 e atualizações vigentes.
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+
+</body></html>
